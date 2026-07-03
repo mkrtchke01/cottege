@@ -1,0 +1,663 @@
+:root {
+  color: #1d261f;
+  background: #f5f1e8;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    linear-gradient(180deg, rgba(245, 241, 232, 0) 0, #f5f1e8 760px),
+    #f5f1e8;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+main {
+  overflow: hidden;
+}
+
+.hero {
+  position: relative;
+  min-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  color: #fffaf0;
+  background-image:
+    linear-gradient(90deg, rgba(17, 32, 24, 0.84) 0%, rgba(17, 32, 24, 0.58) 34%, rgba(17, 32, 24, 0.18) 67%),
+    linear-gradient(180deg, rgba(17, 32, 24, 0.3), rgba(17, 32, 24, 0.55)),
+    url('/cottage-village-hero.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  background: linear-gradient(180deg, rgba(245, 241, 232, 0), #f5f1e8);
+  pointer-events: none;
+}
+
+.nav {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 22px 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 30px;
+}
+
+.brand,
+.nav-phone,
+.button,
+.route-list span,
+.contact-facts span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 10px;
+  font-weight: 750;
+  letter-spacing: 0;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #23422f;
+  background: #fffaf0;
+}
+
+.nav nav {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  font-size: 15px;
+  color: rgba(255, 250, 240, 0.82);
+}
+
+.nav-phone {
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 250, 240, 0.36);
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.09);
+  backdrop-filter: blur(12px);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 40px));
+  margin: auto auto 96px;
+  padding-top: 90px;
+}
+
+.eyebrow,
+.section-label {
+  margin: 0 0 16px;
+  color: #b88641;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero .eyebrow {
+  color: #f1d39f;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  width: min(770px, 100%);
+  margin-bottom: 22px;
+  font-size: clamp(42px, 6vw, 82px);
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+h2 {
+  color: #1b281f;
+  font-size: clamp(30px, 4vw, 54px);
+  line-height: 1.04;
+  letter-spacing: 0;
+}
+
+h3 {
+  color: #1b281f;
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+.hero-copy {
+  width: min(620px, 100%);
+  margin-bottom: 34px;
+  color: rgba(255, 250, 240, 0.86);
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.55;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 44px;
+}
+
+.button {
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 780;
+}
+
+.button.primary {
+  color: #102019;
+  background: #e8b86b;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22);
+}
+
+.button.secondary {
+  color: #fffaf0;
+  border: 1px solid rgba(255, 250, 240, 0.35);
+  background: rgba(255, 250, 240, 0.12);
+}
+
+.hero-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.hero-metrics span {
+  min-width: 138px;
+  padding: 16px 18px;
+  border: 1px solid rgba(255, 250, 240, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 250, 240, 0.11);
+  backdrop-filter: blur(14px);
+  color: rgba(255, 250, 240, 0.76);
+}
+
+.hero-metrics strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #fffaf0;
+  font-size: 26px;
+}
+
+.section {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 78px 0;
+}
+
+.intro,
+.split,
+.location {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 58px;
+  align-items: start;
+}
+
+.intro p:last-child,
+.location-panel p,
+.contact-copy p {
+  color: #56645b;
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  padding-top: 26px;
+}
+
+.feature,
+.house-card,
+.step,
+.lead-form {
+  border: 1px solid rgba(74, 96, 78, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 253, 248, 0.78);
+  box-shadow: 0 24px 70px rgba(41, 55, 37, 0.08);
+}
+
+.feature {
+  padding: 28px;
+}
+
+.feature svg {
+  color: #5c7e55;
+}
+
+.feature p,
+.house-card li,
+.step p {
+  color: #69746c;
+  line-height: 1.55;
+}
+
+.section-heading {
+  width: min(780px, 100%);
+  margin-bottom: 34px;
+}
+
+.house-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.house-card {
+  overflow: hidden;
+}
+
+.house-visual {
+  height: 168px;
+  display: grid;
+  place-items: center;
+  color: #f7ebd6;
+  background:
+    linear-gradient(135deg, rgba(35, 66, 47, 0.92), rgba(101, 126, 84, 0.9)),
+    radial-gradient(circle at 20% 20%, #e8b86b, transparent 35%);
+}
+
+.house-body {
+  padding: 26px;
+}
+
+.price {
+  margin: -6px 0 20px;
+  color: #9f6d29;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.house-card ul,
+.infrastructure {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.house-card li,
+.infrastructure li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.house-card li svg,
+.infrastructure li svg {
+  flex: 0 0 auto;
+  color: #5c7e55;
+}
+
+.location {
+  align-items: stretch;
+}
+
+.location-panel {
+  padding: 40px 0;
+}
+
+.route-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.route-list span {
+  gap: 10px;
+  color: #314234;
+  font-weight: 700;
+}
+
+.map-card {
+  position: relative;
+  min-height: 430px;
+  border-radius: 8px;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(31, 71, 45, 0.1), rgba(232, 184, 107, 0.17)),
+    repeating-linear-gradient(45deg, rgba(70, 106, 68, 0.18) 0 10px, rgba(255, 255, 255, 0.2) 10px 22px);
+  border: 1px solid rgba(74, 96, 78, 0.16);
+}
+
+.map-card::before {
+  content: '';
+  position: absolute;
+  inset: 26px;
+  border: 2px solid rgba(255, 253, 248, 0.75);
+  border-radius: 8px;
+}
+
+.map-road {
+  position: absolute;
+  width: 58%;
+  height: 36px;
+  left: 18%;
+  top: 48%;
+  transform: rotate(-23deg);
+  border-radius: 999px;
+  background: #fffdf8;
+  box-shadow: 0 14px 30px rgba(42, 57, 42, 0.15);
+}
+
+.map-pin {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border: 7px solid #e8b86b;
+  border-radius: 50%;
+  background: #23422f;
+  box-shadow: 0 10px 26px rgba(31, 50, 33, 0.22);
+}
+
+.home-one {
+  left: 35%;
+  top: 32%;
+}
+
+.home-two {
+  left: 57%;
+  top: 43%;
+}
+
+.home-three {
+  left: 46%;
+  top: 61%;
+}
+
+.map-label {
+  position: absolute;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: #213226;
+  background: rgba(255, 253, 248, 0.82);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.forest {
+  left: 10%;
+  top: 12%;
+}
+
+.entry {
+  right: 12%;
+  bottom: 13%;
+}
+
+.village {
+  right: 21%;
+  top: 25%;
+}
+
+.split {
+  align-items: center;
+}
+
+.infrastructure {
+  columns: 1;
+}
+
+.infrastructure li {
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(74, 96, 78, 0.15);
+  color: #334238;
+  font-size: 19px;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.step {
+  min-height: 180px;
+  padding: 24px;
+}
+
+.step span {
+  display: block;
+  margin-bottom: 36px;
+  color: #b88641;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.contact-band {
+  margin-top: 34px;
+  color: #fffaf0;
+  background:
+    linear-gradient(135deg, rgba(30, 56, 41, 0.98), rgba(47, 76, 53, 0.96)),
+    #23422f;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 58px;
+  align-items: center;
+}
+
+.contact h2,
+.contact h3 {
+  color: #fffaf0;
+}
+
+.contact-copy p {
+  color: rgba(255, 250, 240, 0.75);
+}
+
+.contact-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.contact-facts span {
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.12);
+}
+
+.lead-form {
+  display: grid;
+  gap: 18px;
+  padding: 28px;
+  color: #1d261f;
+  background: #fffdf8;
+}
+
+.lead-form label {
+  display: grid;
+  gap: 8px;
+  color: #39473d;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.lead-form input,
+.lead-form select {
+  min-height: 52px;
+  width: 100%;
+  border: 1px solid rgba(74, 96, 78, 0.22);
+  border-radius: 8px;
+  padding: 0 14px;
+  color: #1d261f;
+  background: #f9f6ef;
+  outline: 0;
+}
+
+.lead-form input:focus,
+.lead-form select:focus {
+  border-color: #b88641;
+  box-shadow: 0 0 0 3px rgba(232, 184, 107, 0.25);
+}
+
+.form-button {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.policy {
+  margin: 0;
+  color: #728075;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.form-success {
+  margin: -2px 0 0;
+  color: #2f6b45;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.45;
+}
+
+@media (max-width: 980px) {
+  .nav {
+    grid-template-columns: 1fr auto;
+  }
+
+  .nav nav {
+    display: none;
+  }
+
+  .features-grid,
+  .house-grid,
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .intro,
+  .split,
+  .location,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+
+  .contact {
+    padding: 38px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 880px;
+    background-position: 58% center;
+  }
+
+  .nav {
+    width: min(100% - 28px, 1180px);
+    grid-template-columns: 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+
+  .nav-phone {
+    width: max-content;
+  }
+
+  .hero-content,
+  .section {
+    width: min(100% - 28px, 1180px);
+  }
+
+  .hero-content {
+    margin-bottom: 72px;
+    padding-top: 52px;
+  }
+
+  h1 {
+    font-size: 43px;
+  }
+
+  h2 {
+    font-size: 32px;
+  }
+
+  .button,
+  .hero-actions,
+  .hero-actions a {
+    width: 100%;
+  }
+
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .features-grid,
+  .house-grid,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 56px 0;
+  }
+
+  .map-card {
+    min-height: 320px;
+  }
+
+  .contact {
+    padding: 42px 0;
+  }
+}
